@@ -45,6 +45,8 @@
         ]
       }
       </script>
+      <link href="css/home-carousel.css" rel="stylesheet">
+      <script src="js/home-carousel.js" defer></script>
    </head>
    <body class="home-page">
       <div class="container site-content">
@@ -69,8 +71,49 @@
             </div>
          </nav>
          <main id="home-content">
-            <h2>Welcome to Shuai Zhang Lab!</h2>
-            <p>Our research focuses on photophysics in condensed matter systems, more specifically, the infrared and terahertz spectroscopy of quantum materials.</p>
+            <section class="home-carousel" aria-label="Lab photos" data-home-carousel>
+               <div class="home-carousel__frame">
+                  <div class="home-carousel__track" id="home-photo-slides" tabindex="0" aria-label="Photo slides">
+                     <figure class="home-carousel__slide">
+                        <img src="images/lab-group-home-1600.jpg"
+                             srcset="images/lab-group-home-768.jpg 768w, images/lab-group-home-1600.jpg 1600w"
+                             sizes="(max-width: 1040px) calc(100vw - 40px), 1000px"
+                             width="1600" height="900" fetchpriority="high" decoding="async"
+                             alt="Shuai Zhang Lab members standing together on campus">
+                        <figcaption>Lab group photo</figcaption>
+                     </figure>
+                     <figure class="home-carousel__slide">
+                        <img class="home-carousel__visit" src="thumbs/gallery-rocco-vitalone-lab-visit.jpg"
+                             width="960" height="720" loading="lazy" decoding="async"
+                             alt="Two researchers in lab coats beside a laboratory instrument">
+                        <figcaption>Visit from Dr. Rocco Vitalone</figcaption>
+                     </figure>
+                     <figure class="home-carousel__slide">
+                        <img class="home-carousel__system" src="thumbs/gallery-near-field-system.jpg"
+                             width="918" height="1220" loading="lazy" decoding="async"
+                             alt="Close-up of the near-field system over the sample stage">
+                        <figcaption>Near-field system</figcaption>
+                     </figure>
+                  </div>
+                  <button class="home-carousel__arrow home-carousel__arrow--previous" type="button"
+                          aria-label="Previous photo" aria-controls="home-photo-slides" data-previous hidden>
+                     <span aria-hidden="true">‹</span>
+                  </button>
+                  <button class="home-carousel__arrow home-carousel__arrow--next" type="button"
+                          aria-label="Next photo" aria-controls="home-photo-slides" data-next hidden>
+                     <span aria-hidden="true">›</span>
+                  </button>
+               </div>
+               <div class="home-carousel__pages" role="group" aria-label="Choose a photo" data-pages hidden>
+                  <button type="button" aria-label="Show lab group photo" aria-controls="home-photo-slides" aria-current="true"></button>
+                  <button type="button" aria-label="Show Dr. Rocco Vitalone’s visit" aria-controls="home-photo-slides"></button>
+                  <button type="button" aria-label="Show near-field system" aria-controls="home-photo-slides"></button>
+               </div>
+            </section>
+            <div class="home-intro">
+               <h2>Welcome to Shuai Zhang Lab!</h2>
+               <p>Our research focuses on photophysics in condensed matter systems, more specifically, the infrared and terahertz spectroscopy of quantum materials.</p>
+            </div>
          </main>
       </div>
       <footer id="footer" class="container">
