@@ -1,0 +1,142 @@
+#home-content {
+    justify-content: flex-start;
+    padding: 0;
+}
+
+.home-intro {
+    padding: clamp(30px, 5vw, 60px) 12px clamp(42px, 7vw, 84px);
+}
+
+#home-content .home-intro h2 {
+    margin-bottom: 14px;
+}
+
+.home-carousel {
+    margin-top: clamp(16px, 3vw, 28px);
+}
+
+.home-carousel__frame {
+    --caption-height: 30px;
+    position: relative;
+}
+
+.home-carousel__track {
+    display: flex;
+    overflow-x: auto;
+    border-radius: 8px 8px 0 0;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+}
+
+.home-carousel__track::-webkit-scrollbar {
+    display: none;
+}
+
+.home-carousel__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.home-carousel__slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #e2e8f0;
+}
+
+.home-carousel__slide .home-carousel__visit {
+    object-position: center 24%;
+}
+
+.home-carousel__slide .home-carousel__system {
+    object-position: center 62%;
+}
+
+.home-carousel__slide figcaption {
+    min-height: var(--caption-height);
+    color: #334155;
+    font-size: 0.875rem;
+    line-height: var(--caption-height);
+}
+
+.home-carousel__arrow {
+    position: absolute;
+    top: calc((100% - var(--caption-height)) / 2);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0 0 3px;
+    transform: translateY(-50%);
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: rgb(15 23 42 / 78%);
+    color: #fff;
+    font: 2rem / 1 sans-serif;
+    cursor: pointer;
+}
+
+.home-carousel__arrow--previous {
+    left: clamp(8px, 2vw, 20px);
+}
+
+.home-carousel__arrow--next {
+    right: clamp(8px, 2vw, 20px);
+}
+
+.home-carousel__arrow:hover {
+    background: #0f172a;
+}
+
+.home-carousel__pages {
+    display: flex;
+    justify-content: center;
+}
+
+.home-carousel__pages button {
+    position: relative;
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.home-carousel__pages button::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    background: #64748b;
+    content: "";
+}
+
+.home-carousel__pages button[aria-current="true"]::before {
+    width: 20px;
+    background: #2563eb;
+}
+
+.home-carousel [hidden] {
+    display: none;
+}
+
+.home-carousel :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-carousel__track {
+        scroll-behavior: auto;
+    }
+}
