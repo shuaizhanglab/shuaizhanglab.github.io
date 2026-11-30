@@ -4,11 +4,22 @@
 }
 
 .home-intro {
-    padding: clamp(30px, 5vw, 60px) 12px clamp(42px, 7vw, 84px);
+    padding: clamp(26px, 4vw, 44px) 12px clamp(42px, 7vw, 84px);
 }
 
 #home-content .home-intro h2 {
-    margin-bottom: 14px;
+    margin: 0 0 12px;
+    font-family: inherit;
+    font-size: clamp(1.5rem, 1.125rem + 1.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+#home-content .home-intro p {
+    max-width: 64ch;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    line-height: 1.65;
 }
 
 .home-carousel {
